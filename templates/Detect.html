@@ -1,6 +1,138 @@
-<html>
-<h1>
-    DIABETES PREDICTION
-</h1>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>ML API - Diabetes Prediction</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      max-width: 450px;
+      width: 100%;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 25px;
+      font-size: 24px;
+      letter-spacing: 1px;
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: 600;
+      color: #34495e;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: border 0.3s;
+    }
+
+    input[type="text"]:focus {
+      border-color: #2980b9;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 20px;
+      background: #2980b9;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #1f6391;
+    }
+
+    .prediction {
+      margin-top: 20px;
+      padding: 12px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+    }
+
+    .positive {
+      background: #ffe5e5;
+      color: #c0392b;
+      border: 1px solid #e74c3c;
+    }
+
+    .negative {
+      background: #e8f8f5;
+      color: #16a085;
+      border: 1px solid #1abc9c;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>DIABETES PREDICTION</h1>
+    <form action="{{ url_for('predict') }}" method="post">
+
+      <label>Pregnancies:</label>
+      <input type="text" name="Pregnancies" placeholder="e.g., 2" required="required">
+
+      <label>Glucose:</label>
+      <input type="text" name="Glucose" placeholder="e.g., 120" required="required">
+
+      <label>BloodPressure:</label>
+      <input type="text" name="BloodPressure" placeholder="e.g., 70" required="required">
+
+      <label>SkinThickness:</label>
+      <input type="text" name="SkinThickness" placeholder="e.g., 20" required="required">
+
+      <label>Insulin:</label>
+      <input type="text" name="Insulin" placeholder="e.g., 85" required="required">
+
+      <label>BMI:</label>
+      <input type="text" name="BMI" placeholder="e.g., 32.5" required="required">
+
+      <label>DiabetesPedigreeFunction:</label>
+      <input type="text" name="DiabetesPedigreeFunction" placeholder="e.g., 0.471" required="required">
+
+      <label>Age:</label>
+      <input type="text" name="Age" placeholder="e.g., 45" required="required">
+
+      <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction_text %}
+    <div class="prediction {% if 'NOT' in prediction_text %}negative{% else %}positive{% endif %}">
+      {{ prediction_text }}
+    </div>
+    {% endif %}
+  </div>
+</body>
 
 </html>

@@ -32,5 +32,16 @@ def predict_api():
 
     return jsonify(int(output[0]))  # convert numpy int to normal int for JSON
 
+
+@app.route('/predict', methods=['POST'])
+def predict():
+    data=[float(x) for x in request.form.values()]
+    final_input=scalar.transform(np.array(data).reshape(1,-1))
+    print(final_input)
+    output=model.predict(final_input)[0]
+    # Map 0/1 to human-readable diagnosis
+    diagnosis = "Patient Diabetic" if output == 1 else "You are NOT Diabetic"
+    return render_template("Detect.html", prediction_text=f"DIAGNOSIS IS: {diagnosis}")
+
 if __name__ == "__main__":
     app.run(debug=True)
